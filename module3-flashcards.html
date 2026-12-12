@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 3 Flashcards</title>
+<style>
+:root{--bg:#f4f7fb;--ink:#172033;--accent:#2463a9;--muted:#5e6b7d;--line:#dce5f0}*{box-sizing:border-box}body{margin:0;font:16px/1.5 Arial,sans-serif;background:var(--bg);color:var(--ink)}main{max-width:900px;margin:auto;padding:24px 18px 60px}nav a{color:var(--accent)}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar button,.controls button{border:1px solid var(--accent);background:#fff;color:var(--accent);padding:8px 12px;border-radius:7px;cursor:pointer}.toolbar button.active{background:var(--accent);color:#fff}.card{min-height:300px;margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:32px;font-size:1.25rem;cursor:pointer;box-shadow:0 4px 12px rgba(30,60,100,.08)}.controls{text-align:center}.controls button{background:var(--accent);color:#fff;margin:5px}.label,.meta{text-align:center;color:var(--muted)}
+</style>
+</head>
+<body><main>
+<nav><a href="index.html">← Home</a> · <a href="module3-detailed-study-guide.html">Detailed Guide</a> · <a href="module3-practice-test.html">Practice Test</a></nav>
+<h1>Module 3 Flashcards</h1><div class="toolbar" id="topics"></div><p class="label">Select a topic, then click a card to flip it.</p>
+<div class="card" id="card" onclick="flip()" aria-live="polite"></div><p class="meta" id="meta"></p>
+<div class="controls"><button onclick="previous()">Previous</button><button onclick="next()">Next</button></div>
+<script>
+const groups={
+Emotion:[
+["What were the three main variables in Schachter–Singer?","Physiological arousal, cognitive information about the arousal, and social context."],
+["What is the role of physiology in emotion?","Arousal contributes to intensity, but context and interpretation help label the emotion."],
+["Which brain structure is a major threat-significance detector?","The amygdala."],
+["Name two pathways by which stress affects health.","Sympathetic–adrenal-medullary and hypothalamic–pituitary–adrenal."],
+["What does the SAM pathway release rapidly?","Catecholamines such as epinephrine and norepinephrine."],
+["What hormone is released along the HPA pathway?","Cortisol."],
+["How do genes, hormones, and environment interact in aggression?","They alter threat reactivity and inhibition; context and learning determine expression."]
+],
+Memory:[
+["What is the role of AMPA receptors in LTP?","They mediate fast depolarizing current that helps relieve the NMDA magnesium block."],
+["What is the role of NMDA receptors in LTP?","They act as coincidence detectors and allow calcium entry that initiates lasting synaptic changes."],
+["What happens when NMDA channels open during strong activity?","Calcium enters and activates signaling that strengthens AMPA transmission."],
+["Where are memories stored?","Memory is distributed across neural circuits rather than in one single site."],
+["What memory was severely impaired in patient H.M.?","Formation of new long-term declarative memories; he had anterograde amnesia."],
+["What memory abilities remained relatively preserved in H.M.?","Working memory and many procedural skills."],
+["What are explicit memories?","Consciously recalled facts and personal events: semantic and episodic memory."],
+["What are implicit memories?","Memories expressed through behavior, including skills, priming, and conditioning."]
+],
+Language:[
+["What is Broca’s aphasia?","Effortful, slow, nonfluent speech with relatively better comprehension in many cases."],
+["What is Wernicke’s aphasia?","Fluent but often incomprehensible speech with impaired comprehension and self-monitoring."],
+["What does cutting the corpus callosum limit?","Direct communication between the cerebral hemispheres."],
+["What is the ventral visual pathway?","The temporal-stream “what” pathway for object and face identity."],
+["What is the dorsal visual pathway?","The parietal-stream “where/how” pathway for location, motion, and action."],
+["Are men right-brained and women left-brained?","No. Hemispheric function differs by task, with substantial individual overlap."]
+],
+Addiction:[
+["Why is addiction so difficult to reverse?","Persistent cue learning and adaptations in reward, stress, memory, and control circuits cause craving and relapse risk."],
+["What is tolerance?","The same drug dose has a weaker effect, or more drug is needed for the same effect."],
+["What is withdrawal?","Symptoms produced when a dependent person reduces or stops a drug."],
+["What is dependence?","Neuroadaptation that produces withdrawal and continued need to avoid withdrawal symptoms."],
+["How does dopamine contribute to addiction?","Addictive drugs alter mesolimbic dopamine signaling and strengthen drug-cue associations."],
+["How can allostasis promote dependence?","Stress-system recruitment creates a negative emotional state between drug use, making use negatively reinforcing."]
+],
+Diseases:[
+["How do SSRIs treat depression?","They block serotonin reuptake, producing later network and plasticity changes."],
+["What is electroconvulsive therapy used for?","Selected severe or treatment-resistant depression and related psychiatric emergencies under medical supervision."],
+["Name three schizophrenia hypotheses.","Dopamine, glutamate, and neurodevelopmental hypotheses."],
+["What is the strength of the dopamine hypothesis?","Positive symptoms often improve with dopamine-blocking antipsychotics."],
+["What is a drawback of the dopamine hypothesis?","It does not fully explain negative or cognitive symptoms or every treatment response."],
+["How do benzodiazepines reduce anxiety?","They enhance GABA-A receptor inhibition."],
+["How do SSRIs or SNRIs reduce persistent anxiety?","They increase serotonin signaling, and SNRIs also increase norepinephrine, with downstream network adaptation."]
+]
+};let topic='Emotion',index=0,front=true;
+function setup(){const bar=document.getElementById('topics');Object.keys(groups).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{topic=k;index=0;front=true;render()};bar.appendChild(b)});render()}
+function render(){document.querySelectorAll('.toolbar button').forEach(b=>b.classList.toggle('active',b.textContent===topic));const pair=groups[topic][index];document.getElementById('card').textContent=front?pair[0]:pair[1];document.getElementById('meta').textContent=topic+' • '+(index+1)+' of '+groups[topic].length}
+function flip(){front=!front;render()}function next(){index=(index+1)%groups[topic].length;front=true;render()}function previous(){index=(index-1+groups[topic].length)%groups[topic].length;front=true;render()}setup();
+</script>
+</main></body></html>
